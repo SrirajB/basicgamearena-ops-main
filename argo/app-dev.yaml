@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: basic-game-arena-dev
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+  source:
+    repoURL: https://github.com/YOUR_GITHUB_USERNAME/basicgamearena-app.git
+    targetRevision: main
+    path: helm/basic-game-arena
+    helm:
+      valueFiles:
+        - ../../dev/app-values.yaml
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

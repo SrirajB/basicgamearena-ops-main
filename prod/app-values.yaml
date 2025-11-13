@@ -1,0 +1,5 @@
+image:
+  repository: ghcr.io/YOUR_GITHUB_USERNAME/basicgamearena-app
+  tag: "SET_BY_CI_OR_MANUALLY"
+
+replicaCount: 1
